@@ -9,6 +9,7 @@ import {
   pillTone,
   searchBlob,
 } from "../lib/format";
+import { affiliateDisclosure } from "../config";
 import { anyAffiliate } from "../lib/links";
 import { categoryHref, toolHref } from "../lib/paths";
 import type { ColumnId, Tool } from "../lib/types";
@@ -135,7 +136,7 @@ const minWidth = Math.max(720, columns.length * 148);
   }
   {showAffiliateNote && (
     <p class="disclosure">
-      <strong>Disclosure.</strong> Links labelled “affiliate” below are paid links. We may earn a commission if you use one. The label does not change alphabetical order.
+      <strong>Disclosure.</strong> {affiliateDisclosure} Alphabetical order does not change.
     </p>
   )}
   {
