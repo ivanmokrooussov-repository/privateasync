@@ -13,6 +13,7 @@ import {
   meaning,
   sourceLabel,
 } from "../../lib/format";
+import { affiliateDisclosure } from "../../config";
 import { isAffiliate } from "../../lib/links";
 import { categoryHref, href, toolHref } from "../../lib/paths";
 import Base from "../../layouts/Base.astro";
@@ -57,7 +58,7 @@ function recorded(value: string): string {
   {
     affiliate && (
       <p class="disclosure">
-        <strong>Disclosure.</strong> The visit link below is labelled “affiliate”. We may earn a commission if you use it. That does not change where this tool sits in the alphabetical tables.
+        <strong>Disclosure.</strong> {affiliateDisclosure}
       </p>
     )
   }

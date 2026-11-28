@@ -23,9 +23,15 @@ export const GUMROAD_DATASET_URL = "";
 /**
  * Tracking URLs this site is paid for. Key is the tool id from tools.json.
  * Example:
- *   geekbot: "https://example.com/your-affiliate-link",
+ *   cap: "https://example.com/your-affiliate-link",
  */
-export const affiliateLinks: Record<string, string> = {};
+export const affiliateLinks: Record<string, string> = {
+  geekbot: "https://geekbot.com/?via=4087a9",
+};
+
+/** Shown next to affiliate links. The footer points to the full disclosure page. */
+export const affiliateDisclosure =
+  "Some links are affiliate links: if you sign up, PrivateAsync may earn a commission at no extra cost to you.";
 
 /**
  * Tool ids included in the free CSV sample (about 10 rows).
