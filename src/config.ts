@@ -28,6 +28,7 @@ export const GUMROAD_DATASET_URL = "";
 export const affiliateLinks: Record<string, string> = {
   geekbot: "https://geekbot.com/?via=4087a9",
   startmail: "https://www.startmail.com/partner/?ref=owmxmtz",
+  "infomaniak-kchat": "https://www.infomaniak.com/en/ksuite?utm_term=6b0b221c8db88",
 };
 
 /** Shown next to affiliate links. The footer points to the full disclosure page. */
