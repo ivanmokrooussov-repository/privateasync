@@ -2,7 +2,9 @@ import { affiliateLinks } from "../config";
 import type { Tool } from "./types";
 
 export function trackingUrl(tool: Tool): string {
-  return affiliateLinks[tool.id]?.trim() ?? "";
+  const value = affiliateLinks[tool.id];
+  if (typeof value !== "string") return "";
+  return value.trim();
 }
 
 export function isAffiliate(tool: Tool): boolean {

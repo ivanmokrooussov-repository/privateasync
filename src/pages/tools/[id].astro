@@ -84,11 +84,49 @@ function recorded(value: string): string {
       <dt>End-to-end encryption</dt>
       <dd>
         {meaning("e2ee", tool.e2ee)}
+        {tool.encryption_note && <span class="meta"> {tool.encryption_note}</span>}
         <span class="sources-inline">
           {fieldSources(tool, "e2ee").map((url) => (
             <a href={url} rel="noopener" target="_blank">{sourceLabel(url)}</a>
           ))}
         </span>
+      </dd>
+    </div>
+    <div>
+      <dt>Data residency</dt>
+      <dd>
+        {tool.data_residency ? tool.data_residency : "Not recorded on this row. Rows checked before 2026-12-05 do not have a separate residency note."}
+        {
+          tool.residency_tags && tool.residency_tags.length > 0 && (
+            <span class="meta"> Filter tags, taken from that note: {tool.residency_tags.join(", ")}.</span>
+          )
+        }
+        {
+          tool.data_residency && (
+            <span class="sources-inline">
+              {fieldSources(tool, "residency").map((url) => (
+                <a href={url} rel="noopener" target="_blank">{sourceLabel(url)}</a>
+              ))}
+            </span>
+          )
+        }
+      </dd>
+    </div>
+    <div>
+      <dt>Monthly estimate basis</dt>
+      <dd>
+        {
+          tool.price_quote ? (
+            <>
+              {tool.price_quote.basis}
+              <span class="sources-inline">
+                <a href={tool.price_quote.source_url} rel="noopener" target="_blank">{sourceLabel(tool.price_quote.source_url)}</a>
+              </span>
+            </>
+          ) : (
+            "No per-seat or flat figure is stored. The price text above was not turned into a number."
+          )
+        }
       </dd>
     </div>
     <div>
@@ -171,6 +209,10 @@ function recorded(value: string): string {
     }
   </ul>
 
+  <h2>Compare</h2>
+  <p>
+    <a href={`${href("/compare")}?a=${tool.id}`}>Open this tool in the side-by-side compare</a>. Pick the others there.
+  </p>
   {
     related.length > 0 && (
       <>

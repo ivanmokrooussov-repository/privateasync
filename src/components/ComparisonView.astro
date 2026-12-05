@@ -72,6 +72,8 @@ const pair = page.pair?.map((id) => requireTool(id));
                 <p><strong>Open source.</strong> {displayToken(tool.open_source)}. {meaning("open_source", tool.open_source)}</p>
                 <p><strong>Self-hostable.</strong> {displayToken(tool.self_hostable)}. {meaning("self_hostable", tool.self_hostable)}</p>
                 <p><strong>Jurisdiction, as recorded.</strong> {displayRecorded(tool.hq_jurisdiction)}</p>
+                <p><strong>Data residency, as recorded.</strong> {tool.data_residency ? tool.data_residency : "Not recorded on this row."}</p>
+                <p><strong>Encryption note.</strong> {tool.encryption_note ? tool.encryption_note : "Not recorded beyond the end-to-end encryption value."}</p>
                 <p><strong>Platforms.</strong> {displayRecorded(tool.platforms)}</p>
                 <p class="meta">Verified <time datetime={tool.date_verified}>{tool.date_verified}</time></p>
               </article>

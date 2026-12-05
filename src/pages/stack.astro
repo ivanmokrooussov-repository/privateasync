@@ -1,0 +1,229 @@
+---
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { stackSlots } from "../lib/stack";
+import { jurisdictionFacet } from "../lib/format";
+import { href, toolHref } from "../lib/paths";
+import { tools } from "../lib/tools";
+import Base from "../layouts/Base.astro";
+
+const catalog = tools.map((tool) => ({
+  id: tool.id,
+  name: tool.name,
+  category: tool.category,
+  href: toolHref(tool.id),
+  free_tier: tool.free_tier,
+  e2ee: tool.e2ee,
+  open_source: tool.open_source,
+  residency_tags: tool.residency_tags ?? [],
+  jurisdiction: jurisdictionFacet(tool.hq_jurisdiction),
+  pricing_as_shown: tool.pricing_as_shown,
+  date_verified: tool.date_verified,
+  price_quote: tool.price_quote ?? null,
+}));
+
+const regions = [...new Set(catalog.flatMap((tool) => tool.residency_tags))].sort((a, b) => a.localeCompare(b));
+
+const description =
+  "Pick a team size and filters. PrivateAsync suggests one tool per slot from the verified rows and adds only the monthly prices stored on those rows.";
+
+const payload = { tools: catalog, slots: stackSlots, regions };
+---
+
+<Base title="Team stack builder | PrivateAsync" description={description}>
+  <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "Stack builder" }]} />
+  <h1>Build a team stack from the recorded prices.</h1>
+  <p class="lede">
+    Choose a team size, whether you want a stated end-to-end encryption claim, a free tier, and a data-residency region. For each slot, the page starts on the alphabetical first matching tool that has a stored price quote. If none do, it starts on the alphabetical first match and leaves the cost unestimated. You can switch the tool. The monthly figure uses only that stored quote.
+  </p>
+  <p>
+    There is no quality score and no currency conversion. If two tools are priced in different currencies, you get a subtotal per currency. A flat price is divided by team size only as a labelled per-seat view. An account price, such as Mullvad’s €5, is not multiplied by team size. Rows without a quote stay unestimated.
+  </p>
+
+  <noscript>
+    <p>JavaScript is off, so the builder does not run. The <a href={href("/")}>directory</a> still lists every tool.</p>
+  </noscript>
+
+  <form class="filters" id="stack-form">
+    <legend>Stack inputs</legend>
+    <div>
+      <label for="team-size">Team size</label>
+      <input id="team-size" name="team" type="number" min="1" max="500" value="5" inputmode="numeric" />
+    </div>
+    <div>
+      <label for="privacy">Privacy</label>
+      <select id="privacy" name="privacy">
+        <option value="any">Any recorded claim</option>
+        <option value="e2ee">Vendor states end-to-end encryption</option>
+      </select>
+    </div>
+    <div>
+      <label for="budget">Budget</label>
+      <select id="budget" name="budget">
+        <option value="any">Any budget</option>
+        <option value="free">Free tier recorded</option>
+      </select>
+    </div>
+    <div>
+      <label for="region">Data residency</label>
+      <select id="region" name="region">
+        <option value="">Any</option>
+        {regions.map((region) => <option value={region}>{region}</option>)}
+      </select>
+    </div>
+    <p class="filter-help" id="region-help">
+      Residency matches a region the vendor named as storage or as a hosting choice. It is not the headquarters country. Canada is a headquarters value on some rows and is not a residency tag in this build, so it is not in this list. {regions.length === 0 ? "No residency tags are stored." : `Tags in this build: ${regions.join(", ")}.`}
+    </p>
+    <fieldset class="span-2">
+      <legend>Slots</legend>
+      <div class="slot-picks">
+        {
+          stackSlots.map((slot) => (
+            <label class="check">
+              <input type="checkbox" name="slot" value={slot.id} checked={slot.defaultOn} />
+              {slot.label}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+  </form>
+
+  <p class="count" id="stack-summary" aria-live="polite"></p>
+  <div id="stack-results"></div>
+  <script id="stack-payload" type="application/json" set:html={JSON.stringify(payload)} />
+  <script>
+    import { costForTeam, formatMoney, subtotals } from "../lib/pricing";
+
+    const payloadNode = document.getElementById("stack-payload");
+    const form = document.getElementById("stack-form");
+    const results = document.getElementById("stack-results");
+    const summary = document.getElementById("stack-summary");
+    if (!(payloadNode instanceof HTMLScriptElement) || !(form instanceof HTMLFormElement) || !results || !summary) {
+      throw new Error("Stack builder markup is missing.");
+    }
+    const data = JSON.parse(payloadNode.textContent || "{}");
+
+    function read() {
+      const formData = new FormData(form);
+      const team = Number(formData.get("team"));
+      const privacy = String(formData.get("privacy") || "any");
+      const budget = String(formData.get("budget") || "any");
+      const region = String(formData.get("region") || "");
+      const slotsOn = new Set(formData.getAll("slot").map(String));
+      return { team, privacy, budget, region, slotsOn };
+    }
+
+    function matches(tool, input) {
+      if (input.privacy === "e2ee" && tool.e2ee !== "yes") return false;
+      if (input.budget === "free" && tool.free_tier !== "yes") return false;
+      if (input.region && !(tool.residency_tags || []).includes(input.region)) return false;
+      return true;
+    }
+
+    function render() {
+      const input = read();
+      results.replaceChildren();
+      if (!Number.isInteger(input.team) || input.team < 1 || input.team > 500) {
+        summary.textContent = "Enter a whole team size from 1 to 500.";
+        return;
+      }
+      const lines = [];
+      for (const slot of data.slots) {
+        if (!input.slotsOn.has(slot.id)) continue;
+        const options = data.tools
+          .filter((tool) => slot.categories.includes(tool.category) && matches(tool, input))
+          .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+        const priced = options.find((tool) => tool.price_quote);
+        const card = document.createElement("article");
+        card.className = "card stack-card";
+        const heading = document.createElement("h2");
+        heading.textContent = slot.label;
+        card.append(heading);
+        if (options.length === 0) {
+          const empty = document.createElement("p");
+          empty.textContent = "No tool in this slot matches these filters.";
+          card.append(empty);
+          results.append(card);
+          continue;
+        }
+        const label = document.createElement("label");
+        label.textContent = "Tool";
+        const select = document.createElement("select");
+        select.dataset.slot = slot.id;
+        for (const tool of options) {
+          const option = document.createElement("option");
+          option.value = tool.id;
+          option.textContent = tool.name;
+          select.append(option);
+        }
+        const stored = new URLSearchParams(location.search).get(slot.id);
+        if (stored && options.some((tool) => tool.id === stored)) select.value = stored;
+        else if (priced) select.value = priced.id;
+        label.append(select);
+        card.append(label);
+        const body = document.createElement("div");
+        body.dataset.body = slot.id;
+        card.append(body);
+        results.append(card);
+
+        const paint = () => {
+          const tool = options.find((item) => item.id === select.value);
+          body.replaceChildren();
+          if (!tool) return;
+          const line = costForTeam(tool.price_quote || undefined, input.team, {
+            freeTierOnly: input.budget === "free",
+            freeTier: tool.free_tier,
+          });
+          lines.push(line);
+          const link = document.createElement("p");
+          const anchor = document.createElement("a");
+          anchor.href = tool.href;
+          anchor.textContent = tool.name;
+          link.append(anchor, document.createTextNode(` · ${tool.category}`));
+          const price = document.createElement("p");
+          price.textContent = `Price as shown. ${tool.pricing_as_shown}`;
+          const cost = document.createElement("p");
+          if (line.status === "withheld") {
+            cost.textContent = `Not estimated. ${line.note}`;
+          } else if (line.team_monthly === 0) {
+            cost.textContent = `Estimated monthly cost for ${input.team} people: 0. ${line.note}`;
+          } else if (line.account_only) {
+            cost.textContent = `Estimated account price: ${formatMoney(line.team_monthly, line.currency)}. Not multiplied by team size. ${line.note}`;
+          } else {
+            const per = line.per_seat_is_divided_flat
+              ? `${formatMoney(line.per_seat, line.currency)} per seat if you divide the team price by ${input.team}`
+              : `${formatMoney(line.per_seat, line.currency)} per seat`;
+            cost.textContent = `Estimated ${formatMoney(line.team_monthly, line.currency)} per month for ${input.team} people (${per}). ${line.note}`;
+          }
+          const verified = document.createElement("p");
+          verified.className = "meta";
+          verified.textContent = `Verified ${tool.date_verified}. ${options.length} tools match this slot. The menu is alphabetical.`;
+          body.append(link, price, cost, verified);
+        };
+        select.addEventListener("change", () => {
+          const params = new URLSearchParams(location.search);
+          params.set(slot.id, select.value);
+          history.replaceState(null, "", `${location.pathname}?${params.toString()}`);
+          render();
+        });
+        paint();
+      }
+      const totals = subtotals(lines);
+      if (input.slotsOn.size === 0) {
+        summary.textContent = "Turn on at least one slot.";
+        return;
+      }
+      if (totals.length === 0) {
+        summary.textContent = "No paid currency total. Estimated lines are zero, or the matching rows have no stored price quote.";
+        return;
+      }
+      summary.textContent = `Estimated monthly total by currency, for ${input.team} people: ${totals
+        .map((total) => formatMoney(total.team_monthly, total.currency))
+        .join("; ")}. Currencies are not converted. Lines that are not estimated are left out of the total.`;
+    }
+
+    form.addEventListener("input", render);
+    form.addEventListener("change", render);
+    render();
+  </script>
+</Base>

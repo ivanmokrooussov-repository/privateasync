@@ -1,0 +1,67 @@
+---
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { categories } from "../lib/categories";
+import { href, toolHref, categoryHref } from "../lib/paths";
+import { addedTools } from "../data/added-tools";
+import { byName } from "../lib/tools";
+import Base from "../layouts/Base.astro";
+
+const added = addedTools.slice().sort(byName);
+const byCategory = categories
+  .map((category) => ({
+    category,
+    tools: added.filter((tool) => tool.category === category.name),
+  }))
+  .filter((group) => group.tools.length > 0);
+
+const description =
+  "What was added to PrivateAsync on 2026-12-05: new categories, new tools, and new page types. No listing was removed.";
+---
+
+<Base title="What’s new | PrivateAsync" description={description}>
+  <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "What’s new" }]} />
+  <h1>What’s new</h1>
+  <p class="lede">
+    This page is the dated log of additions. It is not a changelog of every price edit. A row’s verified date is the day its sources were checked.
+  </p>
+
+  <h2>5 December 2026</h2>
+  <p>
+    The directory grew from team chat and async tools into a broader privacy-first list for teams and small businesses. {added.length} tools were added. No listing was removed. The tools that were already here keep their 2026-11-26 verified date. This page does not invent an “added on” date for them, because that date was not stored.
+  </p>
+  <p>New page types:</p>
+  <ul>
+    <li><a href={href("/stack")}>Team stack builder</a> — team size, privacy, budget, and region, with a monthly estimate from stored prices only.</li>
+    <li><a href={href("/compare")}>Side-by-side compare</a> — pick two or three tools.</li>
+    <li><a href={href("/search")}>Site search</a> — tools, categories, and comparison pages.</li>
+    <li>Private-alternatives pages and X-versus-Y pages, linked from <a href={href("/comparisons")}>Comparisons</a>.</li>
+  </ul>
+  <p>
+    The directory filters now include data residency as well as category, jurisdiction, open source, and free tier. Residency tags are only regions a vendor named. They are not copied from the headquarters country.
+  </p>
+
+  <h2>Tools added on 2026-12-05</h2>
+  {
+    byCategory.map((group) => (
+      <>
+        <h3>
+          <a href={categoryHref(group.category.slug)}>{group.category.name}</a>
+          <span class="meta"> ({group.tools.length})</span>
+        </h3>
+        <ul>
+          {group.tools.map((tool) => (
+            <li>
+              <a href={toolHref(tool.id)}>{tool.name}</a>
+              <span class="meta"> — verified {tool.date_verified}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+
+  <h2>Before this expansion</h2>
+  <p>
+    The earlier directory was privacy-focused and async team communication: chat, standups, threaded discussion, video meetings, async video, file sharing, and encrypted email. Those rows are still here, still alphabetical, and still dated 2026-11-26 unless a row is edited.
+  </p>
+</Base>

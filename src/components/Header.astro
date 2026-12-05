@@ -17,7 +17,9 @@ const items = [
     label: "Comparisons",
     current: samePath(path, "/comparisons") || comparisonPaths.some((item) => samePath(item, path)),
   },
-  { href: href("/data"), label: "Data", current: samePath(path, "/data") },
+  { href: href("/stack"), label: "Stack", current: samePath(path, "/stack") },
+  { href: href("/search"), label: "Search", current: samePath(path, "/search") },
+  { href: href("/whats-new"), label: "What’s new", current: samePath(path, "/whats-new") },
   { href: href("/about"), label: "About", current: samePath(path, "/about") },
 ];
 ---

@@ -676,6 +676,22 @@ table.vocab th {
   border-top: 1px solid var(--line);
 }
 
+.site-footer h2 {
+  font-size: 1.35rem;
+  margin: 0.25rem 0 0.45rem;
+}
+
+.family {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  max-width: 46rem;
+}
+
+.family li {
+  margin: 0.35rem 0;
+}
+
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -808,6 +824,51 @@ table.vocab th {
   .wrap {
     width: min(1180px, calc(100% - 1.25rem));
   }
+}
+
+.slot-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.stack-card + .stack-card {
+  margin-top: 0.9rem;
+}
+
+.stack-card select {
+  margin-top: 0.35rem;
+}
+
+.search-results {
+  padding-left: 1.15rem;
+  max-width: 46rem;
+}
+
+.search-results li {
+  margin: 0.7rem 0;
+}
+
+.compare-table {
+  min-width: 0;
+}
+
+.compare-table td,
+.compare-table th {
+  min-width: 10rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
