@@ -1,8 +1,10 @@
 # PrivateAsync
 
-PrivateAsync is a small directory of privacy-focused and async team communication tools. After you build it, the site is a folder of plain files. There is no server to run, no accounts, and no tracking script.
+PrivateAsync is a directory of privacy-first software for teams and small businesses, including the async communication tools it started with. After you build it, the site is a folder of plain files. There is no server to run and no accounts.
 
-The facts live in one file: `src/data/tools.json`. The pages are generated from that file. If a fact was not found, the file says `unknown` and the site says unknown. It does not guess.
+The page template loads an Impact script for affiliate link tracking. See the privacy page.
+
+The facts live in `src/data/tools.json` and, for the rows added on 2026-12-05, `src/data/added-tools.ts`. The pages are generated from both. If a fact was not found, the file says `unknown` and the site says unknown. It does not guess.
 
 The public address is [https://privateasync.pages.dev](https://privateasync.pages.dev).
 
@@ -21,11 +23,13 @@ What the values mean:
 | --- | --- |
 | `free_tier` | `yes`, `no_trial_only`, `unknown` |
 | `e2ee` | `yes`, `optional`, `no_claim`, `unknown` |
-| `open_source` | `yes`, `not_stated`, `unknown` |
+| `open_source` | `yes`, `no`, `not_stated`, `unknown` |
 | `self_hostable` | `yes`, `not_stated`, `unknown` |
 | `affiliate_program` | `yes`, `credit-only`, `reseller-only`, `none_found`, `no`, `unknown` |
 
-`e2ee` value `no_claim` means the pages you checked did not claim end-to-end encryption. It does not mean you tested the product. `not_stated` means the vendor did not state that field. `unknown` means you did not find it.
+`e2ee` value `no_claim` means the pages you checked did not claim end-to-end encryption. It does not mean you tested the product. `not_stated` means the vendor did not state that field. `unknown` means you did not find it. `open_source` value `no` means the vendor said the product is closed source.
+
+Rows can also store `encryption_note`, `data_residency`, `residency_tags`, and `price_quote`. Residency tags are only regions the vendor named. A price quote is a number the stack builder can apply. Leave it off when the page does not support one. Do not convert currencies.
 
 `affiliate_url` in this file is the vendor’s own program page, when you found one. It is **not** the tracking link for this site. Leave it as `unknown` when there is no such page.
 
@@ -52,7 +56,7 @@ export const affiliateLinks: Record<string, string> = {
 
 The visit link for that tool then uses your URL, shows a small “affiliate” label, and sets `rel="sponsored noopener"`. Tools without a line keep the official URL. Alphabetical order does not change. The footer disclosure is already on every page; a page that contains one of these links repeats it above the link.
 
-Leave `affiliateLinks` empty if you have no tracking URL yet.
+Leave a tool’s value as `null` when there is no tracking URL. A null slot does not render an affiliate label. The visit link stays the official site. Do not put tracking URLs in the tool data.
 
 ## The dataset download
 

@@ -21,6 +21,7 @@ export const categories: Category[] = [
       "/self-hosted-slack-alternatives/",
       "/free-open-source-slack-alternatives/",
       "/slack-alternatives-privacy/",
+      "/mattermost-vs-rocket-chat/",
     ],
   },
   {
@@ -56,14 +57,63 @@ export const categories: Category[] = [
     name: "Secure file sharing",
     summary:
       "File storage and sharing tools included because the vendor claims encryption, the project can be self-hosted, or both. The encryption column is more specific than the category name.",
-    related: ["/secure-file-sharing-for-teams/"],
+    related: ["/secure-file-sharing-for-teams/", "/dropbox-alternatives/", "/proton-drive-vs-tresorit/"],
   },
   {
     slug: "encrypted-email",
     name: "Encrypted email for teams",
     summary:
       "Email products included for private or business mail. The encryption column records a vendor claim of end-to-end encryption, an “optional” claim, or unknown.",
-    related: ["/encrypted-email-for-business/"],
+    related: ["/encrypted-email-for-business/", "/proton-mail-vs-tuta/", "/google-workspace-alternatives/"],
+  },
+  {
+    slug: "password-managers",
+    name: "Password managers",
+    summary:
+      "Team and personal password managers filed here because a vendor page described encryption of the vault, or because the project is a local encrypted database. End-to-end encryption is still its own column.",
+    related: ["/lastpass-alternatives/", "/bitwarden-vs-1password/", "/proton-pass-vs-bitwarden/"],
+  },
+  {
+    slug: "vpns",
+    name: "VPNs",
+    summary:
+      "VPN and WireGuard-mesh products checked for teams. A row can be a flat account price rather than a per-seat plan. The encryption column is only “yes” when the vendor said end-to-end.",
+    related: ["/mullvad-vs-proton-vpn/"],
+  },
+  {
+    slug: "project-management",
+    name: "Project management",
+    summary:
+      "Project and task tools with a free or open-source edition, or a stated EU hosting option. This is not a ranking of which one is more private.",
+    related: ["/openproject-vs-vikunja/"],
+  },
+  {
+    slug: "docs-wikis",
+    name: "Docs & wikis",
+    summary:
+      "Docs and wikis you can self-host, or whose vendor states a local-first or open-source edition. Notion is not in the dataset. The alternatives page uses these rows.",
+    related: ["/notion-alternatives/", "/affine-vs-appflowy/", "/outline-vs-bookstack/"],
+  },
+  {
+    slug: "meeting-notes",
+    name: "Meeting notes & recording",
+    summary:
+      "Meeting transcription and notes tools whose pages say recordings stay on your machine, or that you host the app. A cloud meeting bot is not in this first batch.",
+    related: ["/private-meeting-notes/"],
+  },
+  {
+    slug: "scheduling",
+    name: "Scheduling",
+    summary:
+      "Booking and meeting-poll tools. Open source and a free tier are separate columns. Cal.com’s own blog says the hosted product moved to closed source; Cal.diy is the open-source edition.",
+    related: ["/calendly-alternatives/", "/cal-com-vs-rallly/"],
+  },
+  {
+    slug: "e-signature",
+    name: "E-signature",
+    summary:
+      "Document signing tools with a free or open-source edition, or a stated European or Swiss hosting note. DocuSign is not in the dataset.",
+    related: ["/docusign-alternatives/", "/documenso-vs-docuseal/"],
   },
 ];
 

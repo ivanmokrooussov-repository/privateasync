@@ -47,8 +47,12 @@ function optionsFor(field: "free_tier" | "e2ee" | "open_source" | "self_hostable
 
 const freeOptions = optionsFor("free_tier", ["yes", "no_trial_only", "unknown"]);
 const e2eeOptions = optionsFor("e2ee", ["yes", "optional", "no_claim", "unknown"]);
-const ossOptions = optionsFor("open_source", ["yes", "not_stated", "unknown"]);
+const ossOptions = optionsFor("open_source", ["yes", "no", "not_stated", "unknown"]);
 const hostOptions = optionsFor("self_hostable", ["yes", "not_stated", "unknown"]);
+
+const residencySet = new Set(tools.flatMap((tool) => tool.residency_tags ?? []));
+const residencyOptions = [...residencySet].sort((a, b) => a.localeCompare(b));
+const hasUnstatedResidency = tools.some((tool) => (tool.residency_tags ?? []).length === 0);
 
 const facets = [...new Set(tools.map((tool) => jurisdictionFacet(tool.hq_jurisdiction)))];
 const jurisdictionOptions = [
@@ -124,8 +128,18 @@ const minWidth = Math.max(720, columns.length * 148);
               ))}
             </select>
           </div>
+          <div>
+            <label for="residency">Data residency</label>
+            <select id="residency" name="residency">
+              <option value="">Any</option>
+              {residencyOptions.map((tag) => (
+                <option value={tag}>{tag}</option>
+              ))}
+              {hasUnstatedResidency && <option value="__none">No region recorded</option>}
+            </select>
+          </div>
           <p class="filter-help" id="filter-help">
-            Jurisdiction matches a country named in the recorded note. It does not add a country we did not find. “Country not stated” means the note has no country.
+            Jurisdiction matches a country named in the headquarters note. Data residency matches a region the vendor named as storage or as a hosting choice. It does not copy the headquarters country into that list.
           </p>
           <div class="filter-actions">
             <button class="button secondary" type="button" data-reset>Reset filters</button>
@@ -173,6 +187,7 @@ const minWidth = Math.max(720, columns.length * 148);
               data-oss={tool.open_source}
               data-host={tool.self_hostable}
               data-jurisdiction={jurisdictionFacet(tool.hq_jurisdiction)}
+              data-residency={(tool.residency_tags ?? []).join("|")}
             >
               {columns.map((column) => (
                 <td class={column === "price" ? "col-price" : column === "jurisdiction" ? "col-jurisdiction" : column === "compliance" ? "col-compliance" : column === "platforms" ? "col-platforms" : undefined}>
@@ -220,6 +235,7 @@ const minWidth = Math.max(720, columns.length * 148);
         const oss = String(data.get("oss") || "");
         const host = String(data.get("host") || "");
         const jurisdiction = String(data.get("jurisdiction") || "");
+        const residency = String(data.get("residency") || "");
         const rows = root.querySelectorAll("tr[data-name]");
         let shown = 0;
         rows.forEach((row) => {
@@ -230,7 +246,11 @@ const minWidth = Math.max(720, columns.length * 148);
             (!e2ee || row.dataset.e2ee === e2ee) &&
             (!oss || row.dataset.oss === oss) &&
             (!host || row.dataset.host === host) &&
-            (!jurisdiction || row.dataset.jurisdiction === jurisdiction);
+            (!jurisdiction || row.dataset.jurisdiction === jurisdiction) &&
+            (!residency ||
+              (residency === "__none"
+                ? !(row.dataset.residency || "")
+                : (row.dataset.residency || "").split("|").includes(residency)));
           row.hidden = !ok;
           if (ok) shown += 1;
         });

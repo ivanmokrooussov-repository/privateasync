@@ -14,6 +14,39 @@ export const siteUrl = "https://privateasync.pages.dev";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
 
+/** Owner’s X profile. Used in the footer and as twitter:site / twitter:creator. */
+export const ownerXUrl = "https://x.com/Mokroousso49370";
+export const ownerXHandle = "@Mokroousso49370";
+
+/** Other sites from the same publisher. One line each, checked against the live page. */
+export const familySites = [
+  {
+    name: "UtilityHelm",
+    href: "https://utilityhelm.pages.dev/",
+    description: "Free browser tools, including a password generator, a breach check, and an email authentication checker.",
+  },
+  {
+    name: "IndexHelm",
+    href: "https://indexhelm.pages.dev/",
+    description: "AI software discovery for open-source models, search, and tools you can run yourself.",
+  },
+  {
+    name: "AI Model & Tool Review Hub",
+    href: "https://ai-model-review-hub.pages.dev/",
+    description: "Practical AI model comparisons and API cost math for freelancers and small teams.",
+  },
+  {
+    name: "RecordHelm",
+    href: "https://recordhelm.pages.dev/",
+    description: "Email and DNS tools, checked against vendor pages.",
+  },
+  {
+    name: "Hollyberry Letters",
+    href: "https://hollyberryletters.com/",
+    description: "Personalized letters from Santa.",
+  },
+] as const;
+
 /**
  * Paid full dataset on Gumroad. Leave this as an empty string to hide the button.
  * Example: "https://mokrooussov.gumroad.com/l/privateasync"
@@ -25,10 +58,40 @@ export const GUMROAD_DATASET_URL = "";
  * Example:
  *   cap: "https://example.com/your-affiliate-link",
  */
-export const affiliateLinks: Record<string, string> = {
+export const affiliateLinks: Record<string, string | null> = {
   geekbot: "https://geekbot.com/?via=4087a9",
   startmail: "https://www.startmail.com/partner/?ref=owmxmtz",
   "infomaniak-kchat": "https://www.infomaniak.com/en/ksuite?utm_term=6b0b221c8db88",
+  // Slots for tools added in the 2026-12-05 expansion. Empty means no affiliate button.
+  bitwarden: null,
+  "1password": null,
+  "proton-pass": null,
+  keepassxc: null,
+  psono: null,
+  mullvad: null,
+  "proton-vpn": null,
+  tailscale: null,
+  openproject: null,
+  vikunja: null,
+  plane: null,
+  taiga: null,
+  affine: null,
+  appflowy: null,
+  outline: null,
+  bookstack: null,
+  "wiki-js": null,
+  meetily: null,
+  meet2notes: null,
+  backchannel: null,
+  "cal-com": null,
+  "cal-diy": null,
+  easyappointments: null,
+  rallly: null,
+  documenso: null,
+  docuseal: null,
+  opensign: null,
+  skribble: null,
+  youtrust: null,
 };
 
 /** Shown next to affiliate links. The footer points to the full disclosure page. */

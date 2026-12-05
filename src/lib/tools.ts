@@ -1,3 +1,4 @@
+import { addedTools } from "../data/added-tools";
 import raw from "../data/tools.json";
 import { categoryByName } from "./categories";
 import type { Tool } from "./types";
@@ -6,7 +7,7 @@ export function byName(a: Tool, b: Tool): number {
   return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 }
 
-export const tools: Tool[] = (raw as Tool[]).slice().sort(byName);
+export const tools: Tool[] = ([...raw, ...addedTools] as Tool[]).slice().sort(byName);
 
 export const toolById: Map<string, Tool> = new Map(tools.map((tool) => [tool.id, tool]));
 

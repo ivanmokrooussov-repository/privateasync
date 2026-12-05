@@ -1,0 +1,167 @@
+---
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { displayToken, jurisdictionFacet } from "../lib/format";
+import { href, toolHref } from "../lib/paths";
+import { byName, tools } from "../lib/tools";
+import Base from "../layouts/Base.astro";
+
+const catalog = tools.slice().sort(byName).map((tool) => ({
+  id: tool.id,
+  name: tool.name,
+  category: tool.category,
+  href: toolHref(tool.id),
+  pricing_as_shown: tool.pricing_as_shown,
+  free_tier: displayToken(tool.free_tier),
+  e2ee: displayToken(tool.e2ee),
+  encryption_note: tool.encryption_note ?? "Not recorded beyond the end-to-end encryption value.",
+  open_source: displayToken(tool.open_source),
+  self_hostable: displayToken(tool.self_hostable),
+  hq: tool.hq_jurisdiction,
+  jurisdiction: jurisdictionFacet(tool.hq_jurisdiction),
+  data_residency: tool.data_residency ?? "Not recorded on this row.",
+  platforms: tool.platforms,
+  date_verified: tool.date_verified,
+  quote: tool.price_quote?.basis ?? "No per-seat figure is stored.",
+}));
+
+const description =
+  "Pick two or three tools and read the same verified fields side by side. The order is the order you pick. It is not a ranking.";
+---
+
+<Base title="Compare tools side by side | PrivateAsync" description={description}>
+  <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "Compare" }]} />
+  <h1>Compare tools side by side.</h1>
+  <p class="lede">
+    Choose two or three tools. The cells are the recorded fields, including the price text and, where one is stored, the basis of the monthly estimate. Nothing is added that is not on the row.
+  </p>
+  <noscript>
+    <p>JavaScript is off, so the picker does not run. Open a tool from the <a href={href("/")}>directory</a>, or use a <a href={href("/comparisons")}>written comparison</a>.</p>
+  </noscript>
+  <form class="filters" id="compare-form">
+    <legend>Tools to compare</legend>
+    <div>
+      <label for="tool-a">First</label>
+      <select id="tool-a" name="a"></select>
+    </div>
+    <div>
+      <label for="tool-b">Second</label>
+      <select id="tool-b" name="b"></select>
+    </div>
+    <div>
+      <label for="tool-c">Third, optional</label>
+      <select id="tool-c" name="c">
+        <option value="">None</option>
+      </select>
+    </div>
+  </form>
+  <div id="compare-out"></div>
+  <script id="compare-payload" type="application/json" set:html={JSON.stringify(catalog)} />
+  <script>
+    const payloadNode = document.getElementById("compare-payload");
+    const form = document.getElementById("compare-form");
+    const out = document.getElementById("compare-out");
+    if (!(payloadNode instanceof HTMLScriptElement) || !(form instanceof HTMLFormElement) || !out) {
+      throw new Error("Compare markup is missing.");
+    }
+    const tools = JSON.parse(payloadNode.textContent || "[]");
+    const selects = ["a", "b", "c"].map((name) => form.elements.namedItem(name));
+    for (const select of selects) {
+      if (!(select instanceof HTMLSelectElement)) continue;
+      const keepFirst = select.options.length > 0;
+      if (!keepFirst) select.replaceChildren();
+      for (const tool of tools) {
+        const option = document.createElement("option");
+        option.value = tool.id;
+        option.textContent = `${tool.name} — ${tool.category}`;
+        select.append(option);
+      }
+    }
+    const params = new URLSearchParams(location.search);
+    const a = form.elements.namedItem("a");
+    const b = form.elements.namedItem("b");
+    const c = form.elements.namedItem("c");
+    if (a instanceof HTMLSelectElement) a.value = params.get("a") || tools[0]?.id || "";
+    if (b instanceof HTMLSelectElement) b.value = params.get("b") || tools[1]?.id || tools[0]?.id || "";
+    if (c instanceof HTMLSelectElement && params.get("c")) c.value = params.get("c") || "";
+
+    const rows = [
+      ["Category", "category"],
+      ["Price as shown", "pricing_as_shown"],
+      ["Free tier", "free_tier"],
+      ["Estimate basis", "quote"],
+      ["End-to-end encryption", "e2ee"],
+      ["Encryption note", "encryption_note"],
+      ["Open source", "open_source"],
+      ["Self-hostable", "self_hostable"],
+      ["Jurisdiction", "hq"],
+      ["Data residency", "data_residency"],
+      ["Platforms", "platforms"],
+      ["Verified", "date_verified"],
+    ];
+
+    function chosen() {
+      const ids = [a, b, c]
+        .filter((select) => select instanceof HTMLSelectElement)
+        .map((select) => select.value)
+        .filter(Boolean);
+      const unique = [];
+      for (const id of ids) if (!unique.includes(id)) unique.push(id);
+      return unique.map((id) => tools.find((tool) => tool.id === id)).filter(Boolean);
+    }
+
+    function render() {
+      const list = chosen();
+      const paramsNext = new URLSearchParams();
+      if (a instanceof HTMLSelectElement && a.value) paramsNext.set("a", a.value);
+      if (b instanceof HTMLSelectElement && b.value) paramsNext.set("b", b.value);
+      if (c instanceof HTMLSelectElement && c.value) paramsNext.set("c", c.value);
+      history.replaceState(null, "", `${location.pathname}?${paramsNext.toString()}`);
+      out.replaceChildren();
+      if (list.length < 2) {
+        const note = document.createElement("p");
+        note.textContent = "Choose two different tools.";
+        out.append(note);
+        return;
+      }
+      const table = document.createElement("table");
+      table.className = "data compare-table";
+      const caption = document.createElement("caption");
+      caption.textContent = "Side-by-side fields from the verified rows. This is not a ranking.";
+      const head = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      const corner = document.createElement("th");
+      corner.scope = "col";
+      corner.textContent = "Field";
+      headRow.append(corner);
+      for (const tool of list) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        const link = document.createElement("a");
+        link.href = tool.href;
+        link.textContent = tool.name;
+        th.append(link);
+        headRow.append(th);
+      }
+      head.append(headRow);
+      const body = document.createElement("tbody");
+      for (const [label, key] of rows) {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = label;
+        tr.append(th);
+        for (const tool of list) {
+          const td = document.createElement("td");
+          td.textContent = String(tool[key] ?? "");
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+      table.append(caption, head, body);
+      out.append(table);
+    }
+
+    form.addEventListener("change", render);
+    render();
+  </script>
+</Base>

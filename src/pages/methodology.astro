@@ -42,10 +42,22 @@ const dates = verifiedDates(tools);
 
   <h2>Open source</h2>
   <ValueGuide field="open_source" caption="Open source values" />
+  <p>A “no” is used when the vendor’s own page says the product is closed source, as Cal.com did in its April 2026 post. A GitHub link by itself is not a “yes.”</p>
 
   <h2>Self-hostable</h2>
   <ValueGuide field="self_hostable" caption="Self-hosting values" />
   <p>A “yes” here is the vendor stating that self-hosting is available. It is a separate field from end-to-end encryption and from price.</p>
+
+  <h2>Encryption note and data residency</h2>
+  <p>
+    Rows added on 2026-12-05 also store an encryption note and a data-residency note. The encryption note is the vendor’s wording when “end-to-end” is the wrong label, or when the vendor said more than the yes/no value. The residency note is what the vendor said about where data is stored or which regions a customer can choose. A tag such as EU or Switzerland is copied only from that note. The headquarters country is not copied into the residency filter.
+  </p>
+  <p>Rows verified on 2026-11-26 do not have those two notes. The tool page says they were not recorded, which is different from “unknown” on a field we looked for.</p>
+
+  <h2>Monthly estimates</h2>
+  <p>
+    Some rows store a price quote: a per-seat monthly figure, a flat monthly figure, a base price plus extra seats, a single account price, or a free plan. The <a href={href("/stack")}>stack builder</a> multiplies or adds only those stored figures. It does not convert currencies. It does not turn a sentence like “contact sales” into a number. If a page showed two figures that do not match, the quote uses the figure that is internally consistent and says so.
+  </p>
 
   <h2>Jurisdiction</h2>
   <p>

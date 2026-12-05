@@ -6,7 +6,7 @@ import { toolById } from "../lib/tools";
 import Base from "../layouts/Base.astro";
 
 const active = Object.entries(affiliateLinks)
-  .filter(([, url]) => url.trim().length > 0)
+  .filter((entry): entry is [string, string] => typeof entry[1] === "string" && entry[1].trim().length > 0)
   .map(([id]) => toolById.get(id)?.name ?? id);
 
 const description =

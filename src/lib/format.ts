@@ -5,6 +5,19 @@ export interface ValueMeaning {
   means: string;
 }
 
+export const RESIDENCY_TAGS = [
+  "EU",
+  "Europe",
+  "Switzerland",
+  "Canada",
+  "United States",
+  "Germany",
+  "France",
+  "Sweden",
+] as const;
+
+export type ResidencyTag = (typeof RESIDENCY_TAGS)[number];
+
 export const VALUE_GUIDE: Record<"e2ee" | "free_tier" | "open_source" | "self_hostable", ValueMeaning[]> = {
   e2ee: [
     {
@@ -43,6 +56,10 @@ export const VALUE_GUIDE: Record<"e2ee" | "free_tier" | "open_source" | "self_ho
     {
       value: "yes",
       means: "Recorded as open source, from the vendor page or the repository.",
+    },
+    {
+      value: "no",
+      means: "Vendor states that the product is closed source, or that it moved to closed source.",
     },
     {
       value: "not_stated",
@@ -128,6 +145,7 @@ const COUNTRIES = [
   "Belgium",
   "Netherlands",
   "United States",
+  "Singapore",
   "France",
   "United Kingdom",
   "Sweden",
@@ -216,6 +234,9 @@ export function searchBlob(tool: Tool): string {
     tool.hq_jurisdiction,
     tool.platforms,
     tool.compliance_claims,
+    tool.encryption_note,
+    tool.data_residency,
+    ...(tool.residency_tags ?? []),
   ]
     .join(" ")
     .toLowerCase();

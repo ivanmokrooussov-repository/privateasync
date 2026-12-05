@@ -1,8 +1,11 @@
 ---
+import { familySites, ownerXUrl } from "../config";
 import { href } from "../lib/paths";
 
 const links = [
   ["Methodology", href("/methodology")],
+  ["What’s new", href("/whats-new")],
+  ["Compare", href("/compare")],
   ["Affiliate disclosure", href("/affiliate-disclosure")],
   ["Privacy", href("/privacy")],
   ["Contact", href("/contact")],
@@ -27,8 +30,20 @@ const links = [
         ))
       }
     </ul>
+    <h2>Our other sites</h2>
+    <ul class="family">
+      {
+        familySites.map((site) => (
+          <li>
+            <a href={site.href}>{site.name}</a>
+            <span class="meta"> — {site.description}</span>
+          </li>
+        ))
+      }
+    </ul>
     <p class="fine-print">
-      PrivateAsync. Prices and claims are copied from vendor pages and dated on each row. No cookies and no analytics scripts on this site.
+      PrivateAsync. Prices and claims are copied from vendor pages and dated on each row. Nobody pays to be listed.{" "}
+      <a href={ownerXUrl} rel="me noopener">Mokroousso49370 on X</a>.
     </p>
   </div>
 </footer>

@@ -1,4 +1,5 @@
 import { writeFileSync } from "node:fs";
+import { addedTools } from "../src/data/added-tools.ts";
 import { SAMPLE_TOOL_IDS } from "../src/config.ts";
 import tools from "../src/data/tools.json" with { type: "json" };
 
@@ -30,7 +31,7 @@ function escapeCell(value: unknown): string {
   return text;
 }
 
-const byId = new Map(tools.map((tool) => [tool.id, tool]));
+const byId = new Map([...tools, ...addedTools].map((tool) => [tool.id, tool]));
 const rows = SAMPLE_TOOL_IDS.map((id) => {
   const tool = byId.get(id);
   if (!tool) throw new Error(`Sample id “${id}” is not in src/data/tools.json.`);

@@ -1,9 +1,9 @@
 import { affiliateLinks, GUMROAD_DATASET_URL, SAMPLE_TOOL_IDS } from "../config";
 import { categories } from "./categories";
 import { comparisons, toolsForComparison } from "./comparisons";
-import { VALUE_GUIDE } from "./format";
+import { RESIDENCY_TAGS, VALUE_GUIDE } from "./format";
 import { href } from "./paths";
-import type { Tool } from "./types";
+import type { PriceQuote, Tool } from "./types";
 import { tools } from "./tools";
 
 const ENUMS: Record<string, string[]> = {
@@ -26,6 +26,10 @@ const RESERVED = new Set([
   "tools",
   "guides",
   "comparisons",
+  "stack",
+  "search",
+  "compare",
+  "whats-new",
   "index",
   "404",
   "sample-tools.csv",
@@ -70,6 +74,46 @@ function checkTool(tool: Tool) {
   for (const url of tool.source_urls) {
     requireHttps(`source URL for “${tool.name}”`, url);
   }
+  if (tool.residency_tags) {
+    for (const tag of tool.residency_tags) {
+      if (!(RESIDENCY_TAGS as readonly string[]).includes(tag)) {
+        throw new Error(
+          `tools: “${tool.name}” has residency tag “${tag}”. Allowed: ${RESIDENCY_TAGS.join(", ")}.`,
+        );
+      }
+    }
+  }
+  if (tool.data_residency !== undefined && !tool.data_residency.trim()) {
+    throw new Error(`tools: “${tool.name}” has an empty data_residency. Use a sentence or omit the field.`);
+  }
+  if (tool.encryption_note !== undefined && !tool.encryption_note.trim()) {
+    throw new Error(`tools: “${tool.name}” has an empty encryption_note.`);
+  }
+  if (tool.date_verified >= "2026-12-05") {
+    if (!tool.data_residency?.trim() || !tool.encryption_note?.trim()) {
+      throw new Error(`tools: “${tool.name}” needs encryption_note and data_residency.`);
+    }
+  }
+  if (tool.price_quote) checkQuote(tool, tool.price_quote);
+}
+
+function checkQuote(tool: Tool, quote: PriceQuote) {
+  requireHttps(`price quote for “${tool.name}”`, quote.source_url);
+  if (!tool.source_urls.includes(quote.source_url)) {
+    throw new Error(`tools: “${tool.name}” price quote source is not in source_urls.`);
+  }
+  if (!quote.basis.trim()) throw new Error(`tools: “${tool.name}” price quote needs a basis.`);
+  const amounts: number[] = [];
+  if (quote.kind === "per_seat" || quote.kind === "flat" || quote.kind === "account") amounts.push(quote.monthly_amount);
+  if (quote.kind === "flat_plus_extra") amounts.push(quote.base_monthly, quote.extra_monthly);
+  for (const amount of amounts) {
+    if (!Number.isFinite(amount) || amount < 0) {
+      throw new Error(`tools: “${tool.name}” has a price quote amount that is not a positive number or zero.`);
+    }
+  }
+  if (quote.kind !== "free" && !/^[A-Z]{3}$/.test(quote.currency)) {
+    throw new Error(`tools: “${tool.name}” price quote currency should be a 3-letter code.`);
+  }
 }
 
 export function assertDataset() {
@@ -94,9 +138,9 @@ export function assertDataset() {
 
   for (const [id, url] of Object.entries(affiliateLinks)) {
     if (!ids.has(id)) {
-      throw new Error(`src/config.ts: affiliate link for “${id}” does not match a tool id in tools.json.`);
+      throw new Error(`src/config.ts: affiliate link for “${id}” does not match a tool id.`);
     }
-    if (url.trim()) requireHttps(`affiliate link for “${id}”`, url.trim());
+    if (typeof url === "string" && url.trim()) requireHttps(`affiliate link for “${id}”`, url.trim());
   }
 
   if (GUMROAD_DATASET_URL.trim()) {

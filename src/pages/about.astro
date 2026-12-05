@@ -1,6 +1,6 @@
 ---
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { contactUrl } from "../config";
+import { contactUrl, familySites } from "../config";
 import { verifiedSentence } from "../lib/format";
 import { href } from "../lib/paths";
 import { tools } from "../lib/tools";
@@ -14,16 +14,16 @@ const description =
   <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "About" }]} />
   <h1>About</h1>
   <p class="lede">
-    PrivateAsync is an independent directory of privacy-focused and async team communication tools. It is not operated by the vendors listed here.
+    PrivateAsync is an independent directory of privacy-first software for teams and small businesses, including the async communication tools it started with. It is not operated by the vendors listed here. Nobody pays to be listed.
   </p>
   <p>
-    The facts are the file <code>src/data/tools.json</code> in this project. Each row records what that vendor’s own pages showed on the verified date, including when a fact was not found. {verifiedSentence(tools)} There are {tools.length} tools in this build.
+    The facts are <code>src/data/tools.json</code> and <code>src/data/added-tools.ts</code>. Each row records what that vendor’s own pages showed on the verified date, including when a fact was not found. {verifiedSentence(tools)} There are {tools.length} tools in this build.
   </p>
   <p>
     Tables are alphabetical by name. A future affiliate link, if one is added and labelled, does not move a tool up or down. Tools with no affiliate program stay in the same tables.
   </p>
   <p>
-    The public site is <a href="https://privateasync.pages.dev/">privateasync.pages.dev</a>. It is a set of static files: no accounts, no cookies set by the site, and no analytics script.
+    The public site is <a href="https://privateasync.pages.dev/">privateasync.pages.dev</a>. It is a set of static files with no accounts. The page template loads an Impact script for affiliate tracking, described on the <a href={href("/privacy")}>privacy</a> page.
   </p>
   <h2>On this site</h2>
   <ul>
@@ -33,6 +33,18 @@ const description =
     <li><a href={href("/data")}>Download the dataset</a></li>
     <li><a href={href("/get-featured")}>Get featured</a></li>
     <li><a href={href("/contact")}>Contact</a></li>
+    <li><a href={href("/whats-new")}>What’s new</a></li>
+    <li><a href={href("/stack")}>Team stack builder</a></li>
+  </ul>
+  <h2>Our other sites</h2>
+  <ul>
+    {
+      familySites.map((site) => (
+        <li>
+          <a href={site.href}>{site.name}</a> — {site.description}
+        </li>
+      ))
+    }
   </ul>
   <p>
     Corrections, featured listings, and the dataset go through the publisher’s Gumroad page:{" "}
