@@ -14,8 +14,9 @@ export const siteUrl = "https://privateasync.pages.dev";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
 
-/** Owner’s X profile. Footer only. Do not copy this into twitter: or og: tags. */
+/** Owner’s X profile. Used in the footer and as twitter:site / twitter:creator. */
 export const ownerXUrl = "https://x.com/Mokroousso49370";
+export const ownerXHandle = "@Mokroousso49370";
 
 /** Other sites from the same publisher. One line each, checked against the live page. */
 export const familySites = [
