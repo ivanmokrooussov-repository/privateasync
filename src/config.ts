@@ -62,6 +62,7 @@ export const affiliateLinks: Record<string, string | null> = {
   geekbot: "https://geekbot.com/?via=4087a9",
   startmail: "https://www.startmail.com/partner/?ref=owmxmtz",
   "infomaniak-kchat": "https://www.infomaniak.com/en/ksuite?utm_term=6b0b221c8db88",
+  nordvpn: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=162936&url_id=902",
   // Slots for tools added in the 2026-12-05 expansion. Empty means no affiliate button.
   bitwarden: null,
   "1password": null,

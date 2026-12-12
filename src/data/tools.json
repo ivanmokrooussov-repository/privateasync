@@ -2224,5 +2224,67 @@
     "https://www.hushmail.com/business/"
    ]
   }
+ },
+ {
+  "id": "nordvpn",
+  "name": "NordVPN",
+  "category": "VPNs",
+  "official_url": "https://nordvpn.com/",
+  "description": "VPN service owned by Nord Security. The about page says the service was created in 2012, that Nord Security is headquartered in Lithuania, and that NordVPN operates globally with offices in the United Kingdom, the Netherlands, Poland, Germany, Lithuania, Switzerland, and Panama. The homepage says it creates an encrypted tunnel for traffic. The features page describes a next-gen antivirus and cloud storage in the same app.",
+  "free_tier": "yes",
+  "pricing_as_shown": "The pricing page lists paid Basic, Complete, and Prime plans. Introductory and renewal prices depend on the term, and more than one duration is shown at once, so no dollar figure is copied here. All plans include a 30-day money-back guarantee: if you are not 100% satisfied, tell NordVPN within 30 days of buying and get a full refund. A refund must be requested within 30 days of the initial purchase. Homepage FAQ: some features, including Meshnet (up to 60 devices), can be used without paying; the VPN service needs a subscription or referral months. First-time Android users can activate a three-day free trial in the Google Play app; that trial is not available in Bangladesh, India, South Korea, and Sri Lanka. Download page: a 7-day free trial for new users on select plans. Those two pages name different trial lengths.",
+  "e2ee": "yes",
+  "encryption_note": "Features page, under cloud storage: “protect them with end-to-end encryption.” Homepage, for the VPN connection: ChaCha20 for the NordLynx protocol and AES-256-GCM for OpenVPN, plus post-quantum encryption for NordLynx. Those connection sentences do not call the tunnel end-to-end.",
+  "open_source": "not_stated",
+  "repo_url": "unknown",
+  "self_hostable": "not_stated",
+  "hq_jurisdiction": "About-us FAQ: parent company Nord Security is headquartered in Lithuania.",
+  "data_residency": "About page: “our VPN servers keep no logs. If someone asks us about you, we have nothing to share.” Features page: “we don’t track what you do online,” and independent experts verify that claim every year. Homepage: RAM-only servers that wipe their storage when powered down. A customer choice of an EU, Swiss, or Canada storage region is not stated on these pages. Server-location counts are not stored as residency tags.",
+  "residency_tags": [],
+  "platforms": "Download page: Windows PC, MacOS, Linux, Android or iOS phones, tablets, and smart TVs, plus a browser extension. Features page: mobile apps for Android and iOS, and proxy extensions for Chrome, Edge, and Firefox. Features and pricing pages: one account covers up to 10 devices.",
+  "compliance_claims": "Founding member of the VPN Trust Initiative. Independent no-log audits.",
+  "affiliate_program": "unknown",
+  "affiliate_url": "unknown",
+  "affiliate_terms": "unknown",
+  "date_verified": "2026-12-12",
+  "source_urls": [
+   "https://nordvpn.com/",
+   "https://nordvpn.com/about-us/",
+   "https://nordvpn.com/pricing/",
+   "https://nordvpn.com/download/",
+   "https://nordvpn.com/features/"
+  ],
+  "field_sources": {
+   "price": [
+    "https://nordvpn.com/pricing/",
+    "https://nordvpn.com/",
+    "https://nordvpn.com/download/"
+   ],
+   "free": [
+    "https://nordvpn.com/",
+    "https://nordvpn.com/download/",
+    "https://nordvpn.com/pricing/"
+   ],
+   "e2ee": [
+    "https://nordvpn.com/features/",
+    "https://nordvpn.com/"
+   ],
+   "hq": [
+    "https://nordvpn.com/about-us/"
+   ],
+   "residency": [
+    "https://nordvpn.com/about-us/",
+    "https://nordvpn.com/features/",
+    "https://nordvpn.com/"
+   ],
+   "plat": [
+    "https://nordvpn.com/download/",
+    "https://nordvpn.com/features/",
+    "https://nordvpn.com/pricing/"
+   ],
+   "comp": [
+    "https://nordvpn.com/about-us/"
+   ]
+  }
  }
 ]
