@@ -199,6 +199,41 @@ p {
   margin-top: 0;
 }
 
+.brand-block {
+  max-width: 42rem;
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 4px solid var(--forest);
+}
+
+.brand-block h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.35rem;
+}
+
+.brand-block p:last-child {
+  margin-bottom: 0;
+}
+
+.verdict {
+  max-width: 42rem;
+  margin: 0.4rem 0 1.15rem;
+  padding: 0.85rem 1rem;
+  background: var(--moss);
+  border-left: 4px solid var(--forest);
+}
+
+.cite-table {
+  min-width: 720px;
+}
+
+.cite-table caption {
+  caption-side: top;
+  padding: 0.85rem 0.85rem 0.65rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .prose p,
 .prose > ul,
 .prose > ol,

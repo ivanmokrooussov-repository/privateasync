@@ -1,18 +1,20 @@
 ---
+import BrandBlock from "../components/BrandBlock.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { contactUrl, familySites } from "../config";
+import { brandDescription, brandJsonLd, siteHost } from "../lib/brand";
 import { verifiedSentence } from "../lib/format";
 import { href } from "../lib/paths";
 import { tools } from "../lib/tools";
 import Base from "../layouts/Base.astro";
 
-const description =
-  "PrivateAsync is an independent directory. Rows are copied from vendor pages, with the date checked. It is not run by the tools it lists.";
+const description = brandDescription();
 ---
 
-<Base title="About | PrivateAsync" description={description}>
+<Base title={`About PrivateAsync (${siteHost})`} description={description} jsonLd={brandJsonLd(description)}>
   <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "About" }]} />
   <h1>About</h1>
+  <BrandBlock />
   <p class="lede">
     PrivateAsync is an independent directory of privacy-first software for teams and small businesses, including the async communication tools it started with. It is not operated by the vendors listed here. Nobody pays to be listed.
   </p>

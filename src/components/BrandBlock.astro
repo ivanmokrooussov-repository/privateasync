@@ -1,0 +1,12 @@
+---
+import { helmHubUrl } from "../config";
+import { brandSentence } from "../lib/brand";
+---
+
+<section class="brand-block" id="what-privateasync-is">
+  <h2>What PrivateAsync is</h2>
+  <p>{brandSentence()}</p>
+  <p>
+    This site is privateasync.pages.dev, and it is part of the <a href={helmHubUrl}>Helm Hub</a> family. Helm Hub is the front door for these sites.
+  </p>
+</section>

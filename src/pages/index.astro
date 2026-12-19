@@ -1,7 +1,10 @@
 ---
+import BrandBlock from "../components/BrandBlock.astro";
 import DatasetDownload from "../components/DatasetDownload.astro";
 import ToolTable from "../components/ToolTable.astro";
-import { familySites, siteName, siteUrl } from "../config";
+import { familySites } from "../config";
+import { answers } from "../lib/answers";
+import { brandDescription, brandJsonLd, siteHost } from "../lib/brand";
 import { categories } from "../lib/categories";
 import { rootComparisons } from "../lib/comparisons";
 import { verifiedSentence } from "../lib/format";
@@ -9,21 +12,17 @@ import { categoryHref, href } from "../lib/paths";
 import { tools } from "../lib/tools";
 import Base from "../layouts/Base.astro";
 
-const description =
-  "A privacy-first directory of software for teams and small businesses. Prices, encryption claims, and residency notes are copied from vendor pages, with the date checked. Unknown stays unknown.";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteName,
-  url: `${siteUrl}/`,
-  description,
-};
+const description = brandDescription();
 ---
 
-<Base title="PrivateAsync — privacy-first software for teams" description={description} jsonLd={jsonLd}>
+<Base
+  title={`PrivateAsync (${siteHost}) — privacy-first software for teams`}
+  description={description}
+  jsonLd={brandJsonLd(description)}
+>
   <p class="kicker">{tools.length} tools · {categories.length} categories · alphabetical · nobody pays to be listed</p>
   <h1>Privacy-first software for teams, checked against each vendor’s pages.</h1>
+  <BrandBlock />
   <p class="lede">
     PrivateAsync is a directory of tools for teams and small businesses: chat, email, files, passwords, VPNs, docs, projects, scheduling, signatures, meeting notes, and the async tools it started with. Each row keeps the price as shown, the encryption claim, and the date it was checked. If a fact was not found, the cell says unknown.
   </p>
@@ -69,7 +68,15 @@ const jsonLd = {
   </ul>
 
   <h2>Comparisons from this dataset</h2>
+  <p>Three pages lead with a short verdict. Their tables are captioned Checked December 2026.</p>
   <ul>
+    {
+      answers.map((page) => (
+        <li>
+          <a href={href(`/${page.slug}`)}>{page.h1}</a>
+        </li>
+      ))
+    }
     {
       rootComparisons.map((page) => (
         <li>

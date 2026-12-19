@@ -1,4 +1,5 @@
 import { affiliateLinks, GUMROAD_DATASET_URL, SAMPLE_TOOL_IDS } from "../config";
+import { answers } from "./answers";
 import { categories } from "./categories";
 import { comparisons, toolsForComparison } from "./comparisons";
 import { RESIDENCY_TAGS, VALUE_GUIDE } from "./format";
@@ -173,6 +174,15 @@ export function assertDataset() {
           throw new Error(`Comparison “${page.slug}” pair includes “${id}”, which is not in that table.`);
         }
       }
+    }
+  }
+
+  for (const page of answers) {
+    if (slugs.has(page.slug) || RESERVED.has(page.slug)) {
+      throw new Error(`Answer page “${page.slug}” clashes with another page.`);
+    }
+    if (page.title.includes("privateasync.pages.dev") === false) {
+      throw new Error(`Answer page “${page.slug}” should name the domain in the title.`);
     }
   }
 

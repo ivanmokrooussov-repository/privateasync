@@ -1,10 +1,11 @@
 ---
 import { siteName } from "../config";
+import { answers } from "../lib/answers";
 import { comparisons } from "../lib/comparisons";
 import { href, samePath } from "../lib/paths";
 
 const path = Astro.url.pathname;
-const comparisonPaths = comparisons.map((page) => page.path);
+const comparisonPaths = [...comparisons.map((page) => page.path), ...answers.map((page) => href(`/${page.slug}`))];
 const items = [
   { href: href("/"), label: "Directory", current: samePath(path, "/") },
   {

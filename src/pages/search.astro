@@ -1,5 +1,6 @@
 ---
 import Breadcrumb from "../components/Breadcrumb.astro";
+import { answers } from "../lib/answers";
 import { categories } from "../lib/categories";
 import { comparisons } from "../lib/comparisons";
 import { href, toolHref, categoryHref } from "../lib/paths";
@@ -18,6 +19,12 @@ const index = [
     title: category.name,
     href: categoryHref(category.slug),
     text: category.summary,
+  })),
+  ...answers.map((page) => ({
+    kind: "Page",
+    title: page.h1,
+    href: href(`/${page.slug}`),
+    text: `${page.description} ${page.verdict}`,
   })),
   ...comparisons.map((page) => ({
     kind: "Page",

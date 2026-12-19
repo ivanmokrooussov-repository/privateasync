@@ -1,5 +1,6 @@
 ---
 import Breadcrumb from "../components/Breadcrumb.astro";
+import { answers } from "../lib/answers";
 import { comparisons, toolsForComparison } from "../lib/comparisons";
 import { href } from "../lib/paths";
 import Base from "../layouts/Base.astro";
@@ -14,6 +15,20 @@ const description =
   <p class="lede">
     Each page uses rows from the same dataset. The text explains how to read the columns. It does not add a score, and the tables stay alphabetical. There is no page for every pair of tools.
   </p>
+  <h2>Pages with a verdict</h2>
+  <p>
+    These three pages start with a short verdict. The comparison table on each one is captioned Checked December 2026. The cells are from vendor pages read on 19 December 2026. They do not replace the alphabetical pages below.
+  </p>
+  <ul>
+    {
+      answers.map((page) => (
+        <li>
+          <a href={href(`/${page.slug}`)}>{page.h1}</a>
+          <span class="meta"> — {page.description}</span>
+        </li>
+      ))
+    }
+  </ul>
   <div class="card-grid">
     {
       comparisons.map((page) => (
