@@ -2,7 +2,7 @@
 
 PrivateAsync is a directory of privacy-first software for teams and small businesses, including the async communication tools it started with. After you build it, the site is a folder of plain files. There is no server to run and no accounts.
 
-The page template loads an Impact script for affiliate link tracking. See the privacy page.
+The page template loads Cloudflare Web Analytics and an Impact script for affiliate link tracking. See the privacy page.
 
 The facts live in `src/data/tools.json` and, for the rows added on 2026-12-05, `src/data/added-tools.ts`. The pages are generated from both. If a fact was not found, the file says `unknown` and the site says unknown. It does not guess.
 
@@ -93,7 +93,7 @@ The site is deployed by **Direct Upload**. Cloudflare does not build it for you.
 4. Name the project `privateasync` if you want the address `https://privateasync.pages.dev`.
 5. Upload the **contents** of the `dist` folder.
 6. Leave environment variables empty. The site does not use any.
-7. Do not turn on Cloudflare Web Analytics, and do not paste a tracking snippet, if you want the site to stay free of tracking scripts and cookies.
+7. The page template already includes the Cloudflare Web Analytics beacon. It sets no cookies and does not track visitors across sites. Do not add a second analytics snippet.
 
 There is no build command and no output-directory setting on Cloudflare’s side when you use Direct Upload. The output directory matters only on your computer: it is `dist`.
 

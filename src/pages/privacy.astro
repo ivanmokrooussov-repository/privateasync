@@ -5,23 +5,26 @@ import { href } from "../lib/paths";
 import Base from "../layouts/Base.astro";
 
 const description =
-  "PrivateAsync sets no cookies and loads no analytics. It is a static site hosted on Cloudflare Pages.";
+  "This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. It is a static site hosted on Cloudflare Pages.";
 ---
 
 <Base title="Privacy | PrivateAsync" description={description}>
   <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "Privacy" }]} />
   <h1>Privacy</h1>
   <p class="lede">
-    This site does not run an account system or a form. The page template does load one third-party script from Impact (<code>utt.impactcdn.com</code>) used for affiliate link tracking. That script calls <code>transformLinks</code> and <code>trackImpression</code>. What Impact stores is described by Impact, not by this page.
+    This site does not run an account system or a form. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. The page template also loads a script from Impact (<code>utt.impactcdn.com</code>) used for affiliate link tracking. That script calls <code>transformLinks</code> and <code>trackImpression</code>. What Impact stores is described by Impact, not by this page.
   </p>
   <h2>What this site stores about you</h2>
   <p>
-    The pages are static files. The site itself does not have a database of visitors, and the free CSV sample does not ask for an email address.
+    The pages are static files. The site itself does not have a database of visitors, and the free CSV sample does not ask for an email address. Counts from Cloudflare Web Analytics stay in Cloudflare’s account.
   </p>
   <h2>The host</h2>
   <p>
     The site is hosted on Cloudflare Pages. Cloudflare processes connection data, such as IP address and the page requested, to deliver the site and to protect it. That processing is Cloudflare’s, described in the{" "}
     <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>.
+  </p>
+  <p>
+    The page template loads <code>beacon.min.js</code> from <code>static.cloudflareinsights.com</code> for that analytics beacon.
   </p>
   <h2>Links to other sites</h2>
   <p>
