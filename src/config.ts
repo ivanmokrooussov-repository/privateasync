@@ -18,12 +18,33 @@ export const contactUrl = "https://mokrooussov.gumroad.com";
 export const ownerXUrl = "https://x.com/Mokroousso49370";
 export const ownerXHandle = "@Mokroousso49370";
 
-/** Other sites from the same publisher. One line each, checked against the live page. */
+/** Front door for this family of sites. Linked from the brand block. */
+export const helmHubUrl = "https://helmhub.pages.dev/";
+
+/**
+ * Other sites from the same publisher. One line each, checked against the live page.
+ * HelmHub, DataHelm, and StatusHelm were added on 19 December 2026 from those homepages.
+ */
 export const familySites = [
+  {
+    name: "HelmHub",
+    href: helmHubUrl,
+    description: "Free tools, directories, and guides, all in one place.",
+  },
   {
     name: "UtilityHelm",
     href: "https://utilityhelm.pages.dev/",
     description: "Free browser tools, including a password generator, a breach check, and an email authentication checker.",
+  },
+  {
+    name: "DataHelm",
+    href: "https://datahelm.pages.dev/",
+    description: "Free browser tools for data, plus plain-language guides to scraping and pipelines.",
+  },
+  {
+    name: "StatusHelm",
+    href: "https://statushelm.pages.dev/",
+    description: "Free website checks, and a plain-language directory of monitoring and hosting.",
   },
   {
     name: "IndexHelm",

@@ -1,0 +1,137 @@
+---
+import Breadcrumb from "./Breadcrumb.astro";
+import OutboundLink from "./OutboundLink.astro";
+import { affiliateDisclosure } from "../config";
+import { answerBySlug, answerCheckedLabel, pagesReadOn, toolsOnAnswer } from "../lib/answers";
+import { anyAffiliate } from "../lib/links";
+import { href, toolHref } from "../lib/paths";
+import { requireTool } from "../lib/tools";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  slug: string;
+}
+
+const page = answerBySlug(Astro.props.slug);
+const listed = toolsOnAnswer(page);
+const showAffiliateNote = anyAffiliate(listed);
+---
+
+<Base title={page.title} description={page.description}>
+  <Breadcrumb
+    items={[
+      { name: "Home", href: href("/") },
+      { name: "Comparisons", href: href("/comparisons") },
+      { name: page.h1 },
+    ]}
+  />
+  <article class="prose">
+    <h1>{page.h1}</h1>
+    <p class="verdict"><strong>Verdict.</strong> {page.verdict}</p>
+    <p class="lede">{page.lede}</p>
+    {
+      showAffiliateNote && (
+        <p class="disclosure">
+          <strong>Disclosure.</strong> {affiliateDisclosure}{" "}
+          <a href={href("/affiliate-disclosure")}>Full affiliate disclosure</a>.
+        </p>
+      )
+    }
+    <div class="table-scroll">
+      {
+        page.layout === "list" ? (
+          <table class="data cite-table">
+            <caption>{answerCheckedLabel}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                {page.columns.map((column) => (
+                  <th scope="col">{column}</th>
+                ))}
+                <th scope="col">Visit</th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.rows.map((row) => {
+                const tool = requireTool(row.toolId);
+                return (
+                  <tr>
+                    <th scope="row">
+                      <a href={toolHref(tool.id)}>{tool.name}</a>
+                    </th>
+                    {row.cells.map((cell) => (
+                      <td>{cell}</td>
+                    ))}
+                    <td>
+                      <OutboundLink tool={tool} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : (
+          <table class="data cite-table">
+            <caption>{answerCheckedLabel}</caption>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">
+                  <a href={toolHref(page.leftId)}>{requireTool(page.leftId).name}</a>
+                </th>
+                <th scope="col">
+                  <a href={toolHref(page.rightId)}>{requireTool(page.rightId).name}</a>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.left}</td>
+                  <td>{row.right}</td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">Visit</th>
+                <td>
+                  <OutboundLink tool={requireTool(page.leftId)} />
+                </td>
+                <td>
+                  <OutboundLink tool={requireTool(page.rightId)} />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        )
+      }
+    </div>
+    {page.notes.map((note) => <p>{note}</p>)}
+    <h2>Sources</h2>
+    <p>These pages were read on {pagesReadOn}.</p>
+    <ul>
+      {
+        page.sources.map((source) => (
+          <li>
+            <a href={source.href} rel="noopener" target="_blank">
+              {source.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Related</h2>
+    <ul>
+      {
+        page.related.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={href("/comparisons")}>All comparisons</a>
+      </li>
+    </ul>
+  </article>
+</Base>

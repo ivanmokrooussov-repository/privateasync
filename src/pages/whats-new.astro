@@ -15,7 +15,7 @@ const byCategory = categories
   .filter((group) => group.tools.length > 0);
 
 const description =
-  "What was added to PrivateAsync on 2026-12-05: new categories, new tools, and new page types. No listing was removed.";
+  "What was added to PrivateAsync: verdict pages on 19 December 2026, and the category expansion on 5 December 2026. No listing was removed.";
 ---
 
 <Base title="What’s new | PrivateAsync" description={description}>
@@ -24,6 +24,16 @@ const description =
   <p class="lede">
     This page is the dated log of additions. It is not a changelog of every price edit. A row’s verified date is the day its sources were checked.
   </p>
+
+  <h2>19 December 2026</h2>
+  <p>
+    Three pages were added for the question shapes “best free …”, “alternatives to …”, and “X vs Y”. Each one starts with a verdict. The table on each page is captioned Checked December 2026. The cells were read from the vendor pages linked on that page, on 19 December 2026. Older directory rows keep their own verified dates.
+  </p>
+  <ul>
+    <li><a href={href("/best-free-privacy-focused-slack-alternatives")}>Best free privacy-focused Slack alternatives</a></li>
+    <li><a href={href("/alternatives-to-nordvpn")}>Alternatives to NordVPN</a></li>
+    <li><a href={href("/element-vs-mattermost")}>Element vs Mattermost</a></li>
+  </ul>
 
   <h2>5 December 2026</h2>
   <p>
