@@ -17,7 +17,7 @@ const description =
   <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "Affiliate disclosure" }]} />
   <h1>Affiliate disclosure</h1>
   <p class="lede">
-    Some visit links on PrivateAsync may be affiliate links. If you use one and buy something, we may earn a commission from the vendor. The label on the link says <span class="aff-label">affiliate</span>. The HTML <code>rel</code> attribute includes <code>sponsored</code>.
+    Some visit links on PrivateAsync may be affiliate links. If you use one and buy something, we may earn a commission from the vendor. The label on the link says <span class="aff-label">affiliate</span>. Those links are also marked as sponsored.
   </p>
   <p>
     You should not pay more because of that link, unless the vendor’s own offer says otherwise. We do not control the vendor’s price.
@@ -26,13 +26,13 @@ const description =
     Commission does not change the order of tools. Tables are alphabetical by name. Tools with no affiliate program, including ones that say so on their own site, stay in the same tables.
   </p>
   <p>
-    The dataset field <code>affiliate_url</code> is the vendor’s public program page when we found one, or <code>unknown</code>. A program can be recorded there while the visit link on this site still goes to the official product page. The visit link becomes an affiliate link only after a tracking URL is added in the site config, and only then is it labelled.
+    The dataset records the vendor’s public program page when we found one, or unknown. A program can be recorded while the visit link on this site still goes to the official product page. The visit link becomes an affiliate link only when this site has a tracking URL for that tool, and only then is it labelled.
   </p>
   {
     active.length === 0 ? (
-      <p>In this build, no affiliate tracking URL is configured. Visit links go to each vendor’s official site.</p>
+      <p>This site currently has no affiliate tracking links. Visit links go to each vendor’s official site.</p>
     ) : (
-      <p>This build uses a labelled affiliate link for: {active.join(", ")}.</p>
+      <p>This site currently uses a labelled affiliate link for: {active.join(", ")}.</p>
     )
   }
   <p>

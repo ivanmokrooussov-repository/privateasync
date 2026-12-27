@@ -5,18 +5,18 @@ import { href } from "../lib/paths";
 import Base from "../layouts/Base.astro";
 
 const description =
-  "This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. It is a static site hosted on Cloudflare Pages.";
+  "This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. It is hosted on Cloudflare Pages.";
 ---
 
 <Base title="Privacy | PrivateAsync" description={description}>
   <Breadcrumb items={[{ name: "Home", href: href("/") }, { name: "Privacy" }]} />
   <h1>Privacy</h1>
   <p class="lede">
-    This site does not run an account system or a form. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. The page template also loads a script from Impact (<code>utt.impactcdn.com</code>) used for affiliate link tracking. That script calls <code>transformLinks</code> and <code>trackImpression</code>. What Impact stores is described by Impact, not by this page.
+    This site does not run an account system or a form. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. Pages also load a script from Impact (<code>utt.impactcdn.com</code>) used for affiliate link tracking. That script can rewrite outbound links and record that a page was shown. What Impact stores is described by Impact, not by this page.
   </p>
   <h2>What this site stores about you</h2>
   <p>
-    The pages are static files. The site itself does not have a database of visitors, and the free CSV sample does not ask for an email address. Counts from Cloudflare Web Analytics stay in Cloudflare’s account.
+    The site itself does not have a database of visitors, and the free CSV sample does not ask for an email address. Counts from Cloudflare Web Analytics stay in Cloudflare’s account.
   </p>
   <h2>The host</h2>
   <p>
@@ -24,11 +24,11 @@ const description =
     <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>.
   </p>
   <p>
-    The page template loads <code>beacon.min.js</code> from <code>static.cloudflareinsights.com</code> for that analytics beacon.
+    Pages load the Cloudflare Web Analytics script from <code>static.cloudflareinsights.com</code>.
   </p>
   <h2>Links to other sites</h2>
   <p>
-    Tool names link to pages on this site. “Official site” and a labelled affiliate link go to another website, which has its own policy. The browser will send that site a normal request. This site sets a referrer policy of <code>strict-origin-when-cross-origin</code>, so an HTTPS site you leave for receives the site name (<code>privateasync.pages.dev</code>), not the full address of the page you were on.
+    Tool names link to pages on this site. “Official site” and a labelled affiliate link go to another website, which has its own policy. The browser will send that site a normal request. When you leave for an HTTPS site, that site receives this site’s name (<code>async.helmhubtools.com</code>), not the full address of the page you were on.
   </p>
   <p>
     Contact and any paid dataset use the publisher’s Gumroad page,{" "}

@@ -1,12 +1,12 @@
 # PrivateAsync
 
-PrivateAsync is a directory of privacy-first software for teams and small businesses, including the async communication tools it started with. After you build it, the site is a folder of plain files. There is no server to run and no accounts.
+PrivateAsync is a live directory of privacy-first software for teams and small businesses, including the async communication tools it started with. The public site is [https://async.helmhubtools.com](https://async.helmhubtools.com). Older addresses on `privateasync.pages.dev` redirect there.
+
+After you build it, the site is a folder of plain files. There is no server to run and no accounts.
 
 The page template loads Cloudflare Web Analytics and an Impact script for affiliate link tracking. See the privacy page.
 
 The facts live in `src/data/tools.json` and, for the rows added on 2026-12-05, `src/data/added-tools.ts`. The pages are generated from both. If a fact was not found, the file says `unknown` and the site says unknown. It does not guess.
-
-The public address is [https://privateasync.pages.dev](https://privateasync.pages.dev).
 
 ## Update a tool
 
@@ -90,7 +90,7 @@ The site is deployed by **Direct Upload**. Cloudflare does not build it for you.
 1. Install Node.js 22.
 2. In this folder, run `npm install`, then `npm run build`.
 3. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Direct Upload**.
-4. Name the project `privateasync` if you want the address `https://privateasync.pages.dev`.
+4. The live custom domain is `https://async.helmhubtools.com`. The Cloudflare Pages project is named `privateasync`. Keep `public/_redirects` so `https://privateasync.pages.dev` continues to redirect to the custom domain.
 5. Upload the **contents** of the `dist` folder.
 6. Leave environment variables empty. The site does not use any.
 7. The page template already includes the Cloudflare Web Analytics beacon. It sets no cookies and does not track visitors across sites. Do not add a second analytics snippet.

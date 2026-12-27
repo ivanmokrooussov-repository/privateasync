@@ -10,7 +10,7 @@ import { tools } from "./tools";
  */
 export const brandSameAs = [ownerXUrl] as const;
 
-export const brandAlternateName = ["privateasync.pages.dev", "PrivateAsync privacy-first software for teams"] as const;
+export const brandAlternateName = ["async.helmhubtools.com", "PrivateAsync privacy-first software for teams"] as const;
 
 export const siteHost = new URL(siteUrl).host;
 
@@ -26,7 +26,7 @@ export function brandSentence(counts = siteCounts()): string {
 }
 
 export const brandFamily =
-  "This site is privateasync.pages.dev, and it is part of the Helm Hub family. Helm Hub is the front door for these sites.";
+  "This site is async.helmhubtools.com, and it is part of the Helm Hub family. Helm Hub is the front door for these sites.";
 
 export function brandDescription(counts = siteCounts()): string {
   return `${brandSentence(counts)} ${brandFamily}`;
