@@ -122,7 +122,7 @@ export function complianceStatement(value: string): string {
 export function affiliateProgramSentence(value: string): string {
   switch (value) {
     case "yes":
-      return "A public affiliate or referral program with commission was recorded. The visit link on this site uses a tracking URL only when one is set in the site config.";
+      return "A public affiliate or referral program with commission was recorded. The visit link on this site uses a tracking URL only when this site has one for that tool.";
     case "credit-only":
       return "Recorded as referral credit only, not a cash commission.";
     case "reseller-only":

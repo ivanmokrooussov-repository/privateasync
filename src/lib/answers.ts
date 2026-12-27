@@ -93,7 +93,7 @@ export const answers: Answer[] = [
       "Checked December 2026. The pricing pages linked below were opened on 19 December 2026. A feature that was not on the page that day is not in the table.",
       "Mattermost’s pricing page was opened the same day. It lists Professional, Enterprise, and Enterprise Advanced, and it does not list a free plan, so Mattermost is not in this free table. Element and Mattermost are compared on a separate page.",
       "Rocket.Chat’s enterprise pricing page was opened the same day. It names a Community edition and a self-managed Starter plan limited to 50 users, and it does not state a price of zero, so Rocket.Chat is not in this table.",
-      "None of these three visit links is an affiliate link. Affiliate links on this site are only the ones in the site config, and they are listed on the affiliate disclosure page.",
+      "None of these three visit links is an affiliate link. Affiliate links on this site are only the labelled ones, and they are listed on the affiliate disclosure page.",
     ],
     sources: [
       { label: "Element pricing", href: "https://element.io/pricing" },
@@ -162,7 +162,7 @@ export const answers: Answer[] = [
     ],
     notes: [
       "Checked December 2026. The pages in the source list were opened on 19 December 2026.",
-      "NordVPN’s visit link is the affiliate URL already in the site config. The other visit links are the vendors’ own sites. Alphabetical order does not change.",
+      "NordVPN’s visit link is a labelled affiliate link. The other visit links are the vendors’ own sites. Alphabetical order does not change.",
       "A consumer Proton VPN page was not opened for this table. The Proton row is the business pricing page linked below.",
     ],
     sources: [

@@ -10,7 +10,7 @@
 export const siteName = "PrivateAsync";
 
 /** Keep this in sync with `site` in astro.config.mjs. No trailing slash. */
-export const siteUrl = "https://privateasync.pages.dev";
+export const siteUrl = "https://async.helmhubtools.com";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
 
@@ -19,7 +19,7 @@ export const ownerXUrl = "https://x.com/Mokroousso49370";
 export const ownerXHandle = "@Mokroousso49370";
 
 /** Front door for this family of sites. Linked from the brand block. */
-export const helmHubUrl = "https://helmhub.pages.dev/";
+export const helmHubUrl = "https://helmhubtools.com/";
 
 /**
  * Other sites from the same publisher. One line each, checked against the live page.
@@ -33,32 +33,32 @@ export const familySites = [
   },
   {
     name: "UtilityHelm",
-    href: "https://utilityhelm.pages.dev/",
+    href: "https://utility.helmhubtools.com/",
     description: "Free browser tools, including a password generator, a breach check, and an email authentication checker.",
   },
   {
     name: "DataHelm",
-    href: "https://datahelm.pages.dev/",
+    href: "https://data.helmhubtools.com/",
     description: "Free browser tools for data, plus plain-language guides to scraping and pipelines.",
   },
   {
     name: "StatusHelm",
-    href: "https://statushelm.pages.dev/",
+    href: "https://status.helmhubtools.com/",
     description: "Free website checks, and a plain-language directory of monitoring and hosting.",
   },
   {
     name: "IndexHelm",
-    href: "https://indexhelm.pages.dev/",
+    href: "https://index.helmhubtools.com/",
     description: "AI software discovery for open-source models, search, and tools you can run yourself.",
   },
   {
     name: "AI Model & Tool Review Hub",
-    href: "https://ai-model-review-hub.pages.dev/",
+    href: "https://ai.helmhubtools.com/",
     description: "Practical AI model comparisons and API cost math for freelancers and small teams.",
   },
   {
     name: "RecordHelm",
-    href: "https://recordhelm.pages.dev/",
+    href: "https://record.helmhubtools.com/",
     description: "Email and DNS tools, checked against vendor pages.",
   },
   {

@@ -14,7 +14,7 @@ interface Props {
 const { title, description, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
 /** Single link-preview image for every page. Absolute, so a host patch is not required. */
-const shareImage = "https://privateasync.pages.dev/og-aurora-v1.png";
+const shareImage = "https://async.helmhubtools.com/og-aurora-v1.png";
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 

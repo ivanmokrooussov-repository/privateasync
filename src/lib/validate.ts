@@ -181,7 +181,7 @@ export function assertDataset() {
     if (slugs.has(page.slug) || RESERVED.has(page.slug)) {
       throw new Error(`Answer page “${page.slug}” clashes with another page.`);
     }
-    if (page.title.includes("privateasync.pages.dev") === false) {
+    if (page.title.includes("async.helmhubtools.com") === false) {
       throw new Error(`Answer page “${page.slug}” should name the domain in the title.`);
     }
   }
